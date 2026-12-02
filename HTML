@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Awareness Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #23272a;
+      color: white;
+      text-align: center;
+      padding: 40px 15px;
+    }
+
+    .container {
+      background: #36393f;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 350px;
+      margin: auto;
+    }
+
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #5865f2;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Security Awareness Demo</h2>
+    <p>This is a simulated phishing login.</p>
+
+    <form id="demo">
+      <input type="text" placeholder="Test username" required>
+      <input type="password" placeholder="phishing password" required>
+      <button type="submit">Simulate Login</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    document.getElementById("demo").addEventListener("submit", function(event) {
+      event.preventDefault();
+      this.reset();
+      document.getElementById("message").textContent =
+        "Simulation complete. credentials were collected or transmitted.";
+    });
+  </script>
+</body>
+</html>
